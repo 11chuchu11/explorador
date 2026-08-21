@@ -2,15 +2,19 @@ package com.practica.explorador_este_si.ui.screens.CharacterDetail
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.practica.explorador_este_si.data.models.Character
+import com.practica.explorador_este_si.data.repositories.FavoritesRepository
 import com.practica.explorador_este_si.data.repositories.RickAndMortyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 class CharacterDetailViewModel(application: Application): AndroidViewModel(application) {
 
     private val respository = RickAndMortyRepository()
+    private val favouriteRepository = FavoritesRepository(application)
 
     private val _uiState = MutableStateFlow(CharacterDetailUiState())
     val characterUiState = _uiState.asStateFlow()
@@ -29,6 +33,16 @@ class CharacterDetailViewModel(application: Application): AndroidViewModel(appli
         }
     }
 
+    suspend fun setFavourite(character: Character){
+        favouriteRepository.toggleFavorite(character)
+    }
+
+     fun toggleFavourite(){
+        val character = _uiState.value.character ?: return
+        viewModelScope.launch {
+            favouriteRepository.toggleFavorite(character)
+        }
+    }
 
 }
 

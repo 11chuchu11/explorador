@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
-fun CharacterListRoute (onCharacterClick: (id:Long) -> Unit) {
+fun CharacterListRoute (onCharacterClick: (id:Long) -> Unit,onViewFavourites: () -> Unit) {
 
     val viewModel: CharacterListViewModel = viewModel()
     val uiState by viewModel.characterListUiState.collectAsState()
@@ -17,5 +17,5 @@ fun CharacterListRoute (onCharacterClick: (id:Long) -> Unit) {
         viewModel.loadCharacters()
     }
 
-    CharacterListScreen(isLoading = uiState.loading, charactersList = uiState.charactersList, error = uiState.error, onCharacterClick=onCharacterClick)
+    CharacterListScreen(isLoading = uiState.loading, charactersList = uiState.charactersList, error = uiState.error, onCharacterClick=onCharacterClick,onViewFavourites=onViewFavourites )
 }

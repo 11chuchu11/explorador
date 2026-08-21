@@ -4,4 +4,6 @@ object Routes {
     val LIST = "list"
     val DETAIL = "detail/{id}"
 
+    val FAVOURITES = "favourites"
+
 }

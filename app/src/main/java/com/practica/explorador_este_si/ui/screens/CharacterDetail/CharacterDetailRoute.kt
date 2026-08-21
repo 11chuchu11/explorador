@@ -16,6 +16,6 @@ fun CharacterDetailRoute(id:Long) {
         viewModel.getCharacter(id)
     }
 
-    CharacterDetailScreen(character = uiState.character, isLoading = uiState.loading, error=uiState.error)
+    CharacterDetailScreen(character = uiState.character, isLoading = uiState.loading, error=uiState.error, onToggleFavorite = viewModel::toggleFavourite)
 
 }

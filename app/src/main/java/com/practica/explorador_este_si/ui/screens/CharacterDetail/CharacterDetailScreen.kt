@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -22,7 +23,8 @@ import com.practica.explorador_este_si.data.models.Character
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CharacterDetailScreen(character: Character?, isLoading: Boolean,error: String) {
+fun CharacterDetailScreen(character: Character?, isLoading: Boolean,error: String, onToggleFavorite: () -> Unit = {}
+) {
 
     Scaffold(topBar = { TopAppBar(title = { Text(if (isLoading) "Cargando Personaje" else "") }) }) {
         paddingValues ->
@@ -40,12 +42,16 @@ fun CharacterDetailScreen(character: Character?, isLoading: Boolean,error: Strin
                         .fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+
                         AsyncImage(model = character.image, contentDescription = character.name)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(character.name)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text("Estado ${character.status}")
                         Spacer(modifier = Modifier.height(10.dp))
+                        Button(onClick = onToggleFavorite) {
+                            Text("Cambiar  favorito")
+                        }
                     }
                 }
             }
